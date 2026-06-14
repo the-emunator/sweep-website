@@ -1,0 +1,1840 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        <!-- ============================ SEO ============================ -->
+        <title>Sweep — Tidy up your files like a card game</title>
+        <meta
+            name="description"
+            content="Sweep turns decluttering into a card game. Swipe right to keep, left to delete, drag to sort — and nothing happens until you confirm. Free, open-source, offline Windows app."
+        />
+        <meta
+            name="keywords"
+            content="Sweep, file cleanup, declutter, Windows app, file organizer, swipe to clean, open source, free, downloads folder cleaner"
+        />
+        <meta name="author" content="Emunator" />
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+        <meta name="theme-color" content="#5840D4" />
+        <meta name="color-scheme" content="dark" />
+        <link rel="canonical" href="https://sweep.emunator.com/" />
+
+        <!-- ===================== Open Graph (Facebook, WhatsApp, LinkedIn, Google) ===================== -->
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Sweep" />
+        <meta
+            property="og:title"
+            content="Sweep — Tidy up your files like a card game"
+        />
+        <meta
+            property="og:description"
+            content="Swipe right to keep, left to delete, drag to sort — and nothing happens until you confirm. A free, open-source, offline Windows app."
+        />
+        <meta property="og:url" content="https://sweep.emunator.com/" />
+        <meta
+            property="og:image"
+            content="https://sweep.emunator.com/assets/og-image.png"
+        />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta
+            property="og:image:alt"
+            content="The Sweep app icon next to the tagline: Tidy up your files like a card game."
+        />
+        <meta property="og:locale" content="en_US" />
+
+        <!-- ===================== Twitter / X ===================== -->
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+            name="twitter:title"
+            content="Sweep — Tidy up your files like a card game"
+        />
+        <meta
+            name="twitter:description"
+            content="Swipe right to keep, left to delete, drag to sort. Nothing happens until you confirm. Free & open source for Windows."
+        />
+        <meta
+            name="twitter:image"
+            content="https://sweep.emunator.com/assets/og-image.png"
+        />
+
+        <!-- ===================== Icons ===================== -->
+        <link rel="icon" href="/assets/favicon.ico" sizes="any" />
+        <link rel="icon" type="image/svg+xml" href="/assets/sweep-logo.svg" />
+        <link
+            rel="icon"
+            type="image/png"
+            sizes="32x32"
+            href="/assets/favicon-32.png"
+        />
+        <link
+            rel="icon"
+            type="image/png"
+            sizes="16x16"
+            href="/assets/favicon-16.png"
+        />
+        <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+
+        <!-- ===================== Fonts ===================== -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+            rel="stylesheet"
+        />
+
+        <!-- ===================== Structured data (Google rich results) ===================== -->
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "SoftwareApplication",
+                "name": "Sweep",
+                "description": "Tidy up your files like a card game. Swipe right to keep, left to delete, drag to sort. Nothing happens until you confirm. A free, open-source, offline Windows app.",
+                "url": "https://sweep.emunator.com/",
+                "image": "https://sweep.emunator.com/assets/og-image.png",
+                "applicationCategory": "UtilitiesApplication",
+                "operatingSystem": "Windows",
+                "softwareVersion": "0.8.0",
+                "downloadUrl": "https://github.com/the-emunator/sweep/releases",
+                "license": "https://github.com/the-emunator/sweep/blob/main/LICENSE",
+                "isAccessibleForFree": true,
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "USD"
+                },
+                "author": {
+                    "@type": "Person",
+                    "name": "Emunator",
+                    "url": "https://emunator.com"
+                }
+            }
+        </script>
+
+        <style>
+            :root {
+                --bg: #0e0a1f;
+                --bg-2: #14102b;
+                --bg-3: #1b1538;
+                --purple: #8576f3;
+                --purple-deep: #5840d4;
+                --lav: #e1daff;
+                --ferrule: #cfc6ff;
+                --green: #16c079;
+                --orange: #ff9f1c;
+                --red: #ff4d6d;
+                --text: #ece9fb;
+                --muted: #a79fc9;
+                --line: rgba(180, 168, 255, 0.12);
+                --surface: rgba(255, 255, 255, 0.035);
+                --surface-2: rgba(255, 255, 255, 0.06);
+                --grad: linear-gradient(
+                    135deg,
+                    var(--purple) 0%,
+                    var(--purple-deep) 100%
+                );
+                --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+                --font-body: "Hanken Grotesk", system-ui, sans-serif;
+                --font-mono: "JetBrains Mono", ui-monospace, monospace;
+                --radius: 20px;
+                --maxw: 1140px;
+            }
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+            html {
+                scroll-behavior: smooth;
+            }
+            body {
+                font-family: var(--font-body);
+                background: var(--bg);
+                color: var(--text);
+                line-height: 1.6;
+                -webkit-font-smoothing: antialiased;
+                overflow-x: hidden;
+                background-image:
+                    radial-gradient(
+                        1100px 600px at 78% -8%,
+                        rgba(133, 118, 243, 0.22),
+                        transparent 60%
+                    ),
+                    radial-gradient(
+                        900px 520px at 8% 18%,
+                        rgba(88, 64, 212, 0.18),
+                        transparent 55%
+                    );
+                background-attachment: fixed;
+            }
+            a {
+                color: inherit;
+                text-decoration: none;
+            }
+            img {
+                max-width: 100%;
+                display: block;
+            }
+            ::selection {
+                background: var(--purple);
+                color: #fff;
+            }
+            :focus-visible {
+                outline: 2px solid var(--purple);
+                outline-offset: 3px;
+                border-radius: 6px;
+            }
+
+            .wrap {
+                max-width: var(--maxw);
+                margin: 0 auto;
+                padding: 0 24px;
+            }
+            .section {
+                padding: 96px 0;
+            }
+            .eyebrow {
+                font-family: var(--font-mono);
+                font-size: 0.78rem;
+                letter-spacing: 0.18em;
+                text-transform: uppercase;
+                color: var(--purple);
+                font-weight: 500;
+                display: inline-flex;
+                gap: 0.6em;
+                align-items: center;
+            }
+            h1,
+            h2,
+            h3 {
+                font-family: var(--font-display);
+                font-weight: 700;
+                line-height: 1.04;
+                letter-spacing: -0.02em;
+            }
+            h2 {
+                font-size: clamp(1.9rem, 4.2vw, 2.9rem);
+                margin-bottom: 14px;
+            }
+            .lead {
+                color: var(--muted);
+                font-size: 1.12rem;
+                max-width: 60ch;
+            }
+            .center {
+                text-align: center;
+            }
+            .center .lead {
+                margin-inline: auto;
+            }
+
+            /* ---------- buttons ---------- */
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.55em;
+                font-family: var(--font-body);
+                font-weight: 600;
+                font-size: 1rem;
+                padding: 13px 22px;
+                border-radius: 13px;
+                border: 1px solid transparent;
+                cursor: pointer;
+                transition:
+                    transform 0.15s ease,
+                    box-shadow 0.25s ease,
+                    background 0.2s ease;
+                white-space: nowrap;
+            }
+            .btn svg {
+                width: 18px;
+                height: 18px;
+                flex: none;
+            }
+            .btn--primary {
+                background: var(--grad);
+                color: #fff;
+                box-shadow: 0 10px 30px -8px rgba(133, 118, 243, 0.6);
+            }
+            .btn--primary:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 16px 40px -10px rgba(133, 118, 243, 0.75);
+            }
+            .btn--ghost {
+                background: var(--surface);
+                color: var(--text);
+                border-color: var(--line);
+            }
+            .btn--ghost:hover {
+                background: var(--surface-2);
+                transform: translateY(-2px);
+            }
+
+            /* ---------- nav ---------- */
+            header.nav {
+                position: sticky;
+                top: 0;
+                z-index: 50;
+                backdrop-filter: blur(14px);
+                background: rgba(14, 10, 31, 0.6);
+                border-bottom: 1px solid var(--line);
+            }
+            .nav-in {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                height: 66px;
+            }
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 11px;
+                font-family: var(--font-display);
+                font-weight: 700;
+                font-size: 1.22rem;
+            }
+            .brand img {
+                width: 34px;
+                height: 34px;
+                border-radius: 9px;
+            }
+            .nav-links {
+                display: flex;
+                align-items: center;
+                gap: 30px;
+            }
+            .nav-links a {
+                color: var(--muted);
+                font-weight: 500;
+                font-size: 0.97rem;
+                transition: color 0.2s;
+            }
+            .nav-links a:hover {
+                color: var(--text);
+            }
+            .nav-cta {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+            /* ---------- hero ---------- */
+            .hero {
+                padding: 78px 0 64px;
+                position: relative;
+            }
+            .hero-grid {
+                display: grid;
+                grid-template-columns: 1.05fr 0.95fr;
+                gap: 54px;
+                align-items: center;
+            }
+            .hero h1 {
+                font-size: clamp(2.5rem, 6vw, 4.4rem);
+                margin: 18px 0 20px;
+            }
+            .hero h1 .accent {
+                background: linear-gradient(120deg, var(--lav), var(--purple));
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+            }
+            .hero .lead {
+                font-size: 1.22rem;
+                margin-bottom: 30px;
+            }
+            .hero-cta {
+                display: flex;
+                gap: 14px;
+                flex-wrap: wrap;
+                align-items: center;
+            }
+            .trust {
+                display: flex;
+                gap: 20px;
+                flex-wrap: wrap;
+                margin-top: 26px;
+                color: var(--muted);
+                font-size: 0.92rem;
+            }
+            .trust span {
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+            }
+            .dot {
+                width: 9px;
+                height: 9px;
+                border-radius: 50%;
+                display: inline-block;
+            }
+            .dot.g {
+                background: var(--green);
+            }
+            .dot.o {
+                background: var(--orange);
+            }
+            .dot.r {
+                background: var(--red);
+            }
+
+            /* ---------- signature: swipe deck ---------- */
+            .deck-stage {
+                position: relative;
+                height: 430px;
+                display: grid;
+                place-items: center;
+            }
+            .deck {
+                position: relative;
+                width: 300px;
+                height: 380px;
+            }
+            .card {
+                position: absolute;
+                inset: 0;
+                border-radius: 24px;
+                background: linear-gradient(180deg, #241c47, #1a1436);
+                border: 1px solid rgba(180, 168, 255, 0.16);
+                box-shadow: 0 30px 60px -22px rgba(0, 0, 0, 0.7);
+                padding: 18px;
+                display: flex;
+                flex-direction: column;
+            }
+            .card.bg2 {
+                transform: translateY(16px) scale(0.95) rotate(3deg);
+                opacity: 0.5;
+            }
+            .card.bg1 {
+                transform: translateY(8px) scale(0.975) rotate(-2.5deg);
+                opacity: 0.7;
+            }
+            .card-active {
+                animation: swipe 11s cubic-bezier(0.6, 0.05, 0.3, 1) infinite;
+                transform-origin: bottom center;
+                z-index: 3;
+            }
+            .thumb {
+                flex: 1;
+                border-radius: 14px;
+                background:
+                    radial-gradient(
+                        120% 120% at 30% 20%,
+                        rgba(133, 118, 243, 0.5),
+                        transparent 60%
+                    ),
+                    linear-gradient(135deg, #3a2f6b, #221a45);
+                display: grid;
+                place-items: center;
+                position: relative;
+                overflow: hidden;
+            }
+            .thumb svg {
+                width: 62px;
+                height: 62px;
+                opacity: 0.85;
+            }
+            .filemeta {
+                margin-top: 14px;
+            }
+            .fname {
+                font-family: var(--font-mono);
+                font-size: 0.9rem;
+                color: var(--text);
+                font-weight: 500;
+            }
+            .fsub {
+                font-size: 0.82rem;
+                color: var(--muted);
+                margin-top: 3px;
+            }
+            .chip {
+                position: absolute;
+                top: 12px;
+                left: 12px;
+                font-family: var(--font-mono);
+                font-size: 0.68rem;
+                background: rgba(14, 10, 31, 0.6);
+                padding: 4px 9px;
+                border-radius: 7px;
+                letter-spacing: 0.06em;
+                color: var(--lav);
+            }
+            .stamp {
+                position: absolute;
+                top: 26px;
+                font-family: var(--font-display);
+                font-weight: 800;
+                font-size: 1.5rem;
+                letter-spacing: 0.04em;
+                padding: 8px 16px;
+                border-radius: 12px;
+                border: 3px solid;
+                opacity: 0;
+                z-index: 4;
+            }
+            .stamp.keep {
+                right: 22px;
+                color: var(--green);
+                border-color: var(--green);
+                transform: rotate(14deg);
+                animation: stampKeep 11s linear infinite;
+            }
+            .stamp.del {
+                left: 22px;
+                color: var(--red);
+                border-color: var(--red);
+                transform: rotate(-14deg);
+                animation: stampDel 11s linear infinite;
+            }
+            /* glow tints under the card during a decision */
+            .deck::before,
+            .deck::after {
+                content: "";
+                position: absolute;
+                inset: -40px;
+                border-radius: 50%;
+                filter: blur(50px);
+                z-index: 0;
+                opacity: 0;
+                pointer-events: none;
+            }
+            .deck::before {
+                background: var(--green);
+                animation: glowKeep 11s linear infinite;
+            }
+            .deck::after {
+                background: var(--red);
+                animation: glowDel 11s linear infinite;
+            }
+
+            @keyframes swipe {
+                0%,
+                8% {
+                    transform: translate(0, 0) rotate(0);
+                }
+                18% {
+                    transform: translate(60px, -10px) rotate(7deg);
+                }
+                27% {
+                    transform: translate(380px, -30px) rotate(20deg);
+                    opacity: 1;
+                }
+                28% {
+                    transform: translate(380px, -30px) rotate(20deg);
+                    opacity: 0;
+                }
+                29% {
+                    transform: translate(0, 0) rotate(0);
+                    opacity: 0;
+                }
+                36% {
+                    transform: translate(0, 0) rotate(0);
+                    opacity: 1;
+                }
+                52% {
+                    transform: translate(-60px, -10px) rotate(-7deg);
+                }
+                62% {
+                    transform: translate(-380px, -30px) rotate(-20deg);
+                    opacity: 1;
+                }
+                63% {
+                    transform: translate(-380px, -30px) rotate(-20deg);
+                    opacity: 0;
+                }
+                64% {
+                    transform: translate(0, 0) rotate(0);
+                    opacity: 0;
+                }
+                72%,
+                100% {
+                    transform: translate(0, 0) rotate(0);
+                    opacity: 1;
+                }
+            }
+            @keyframes stampKeep {
+                0%,
+                12% {
+                    opacity: 0;
+                }
+                18%,
+                26% {
+                    opacity: 1;
+                }
+                28%,
+                100% {
+                    opacity: 0;
+                }
+            }
+            @keyframes stampDel {
+                0%,
+                46% {
+                    opacity: 0;
+                }
+                52%,
+                61% {
+                    opacity: 1;
+                }
+                64%,
+                100% {
+                    opacity: 0;
+                }
+            }
+            @keyframes glowKeep {
+                0%,
+                12% {
+                    opacity: 0;
+                }
+                20% {
+                    opacity: 0.5;
+                }
+                28%,
+                100% {
+                    opacity: 0;
+                }
+            }
+            @keyframes glowDel {
+                0%,
+                46% {
+                    opacity: 0;
+                }
+                54% {
+                    opacity: 0.5;
+                }
+                64%,
+                100% {
+                    opacity: 0;
+                }
+            }
+
+            .float {
+                position: absolute;
+                border-radius: 50%;
+                filter: blur(0.3px);
+                opacity: 0.9;
+                z-index: 1;
+            }
+            .float.g {
+                width: 18px;
+                height: 18px;
+                background: var(--green);
+                left: -6%;
+                bottom: 18%;
+                animation: bob 6s ease-in-out infinite;
+            }
+            .float.o {
+                width: 13px;
+                height: 13px;
+                background: var(--orange);
+                left: 4%;
+                bottom: 9%;
+                animation: bob 7s ease-in-out infinite 0.6s;
+            }
+            .float.r {
+                width: 9px;
+                height: 9px;
+                background: var(--red);
+                left: 11%;
+                bottom: 4%;
+                animation: bob 8s ease-in-out infinite 1.1s;
+            }
+            @keyframes bob {
+                0%,
+                100% {
+                    transform: translateY(0);
+                }
+                50% {
+                    transform: translateY(-14px);
+                }
+            }
+
+            /* ---------- video ---------- */
+            .video-shell {
+                position: relative;
+                border-radius: var(--radius);
+                overflow: hidden;
+                border: 1px solid var(--line);
+                box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8);
+                background: var(--bg-2);
+                max-width: 960px;
+                margin: 34px auto 0;
+            }
+            .video-shell .bar {
+                display: flex;
+                gap: 7px;
+                padding: 13px 16px;
+                background: rgba(255, 255, 255, 0.03);
+                border-bottom: 1px solid var(--line);
+            }
+            .video-shell .bar i {
+                width: 11px;
+                height: 11px;
+                border-radius: 50%;
+                display: block;
+            }
+            .video-shell .bar i:nth-child(1) {
+                background: var(--red);
+            }
+            .video-shell .bar i:nth-child(2) {
+                background: var(--orange);
+            }
+            .video-shell .bar i:nth-child(3) {
+                background: var(--green);
+            }
+            .video-shell video {
+                display: block;
+                width: 100%;
+                height: auto;
+                background: #0b0817;
+            }
+
+            /* ---------- features ---------- */
+            .grid {
+                display: grid;
+                gap: 20px;
+            }
+            .cols-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .feat {
+                background: var(--surface);
+                border: 1px solid var(--line);
+                border-radius: var(--radius);
+                padding: 26px;
+                transition:
+                    transform 0.2s ease,
+                    border-color 0.2s ease,
+                    background 0.2s ease;
+            }
+            .feat:hover {
+                transform: translateY(-4px);
+                border-color: rgba(180, 168, 255, 0.3);
+                background: var(--surface-2);
+            }
+            .feat .ico {
+                width: 46px;
+                height: 46px;
+                border-radius: 12px;
+                display: grid;
+                place-items: center;
+                margin-bottom: 16px;
+                background: rgba(133, 118, 243, 0.14);
+                font-size: 1.4rem;
+            }
+            .feat h3 {
+                font-size: 1.16rem;
+                margin-bottom: 7px;
+            }
+            .feat p {
+                color: var(--muted);
+                font-size: 0.97rem;
+            }
+
+            /* ---------- safe split ---------- */
+            .split {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 48px;
+                align-items: center;
+            }
+            .safe-card {
+                background: linear-gradient(
+                    160deg,
+                    rgba(133, 118, 243, 0.12),
+                    rgba(88, 64, 212, 0.05)
+                );
+                border: 1px solid var(--line);
+                border-radius: var(--radius);
+                padding: 30px;
+            }
+            .safe-list {
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+            }
+            .safe-list li {
+                display: flex;
+                gap: 13px;
+                align-items: flex-start;
+            }
+            .safe-list .tick {
+                flex: none;
+                width: 24px;
+                height: 24px;
+                border-radius: 50%;
+                background: rgba(22, 192, 121, 0.16);
+                color: var(--green);
+                display: grid;
+                place-items: center;
+                font-size: 0.8rem;
+                margin-top: 2px;
+            }
+            .safe-list b {
+                color: var(--text);
+            }
+            .safe-list span {
+                color: var(--muted);
+            }
+
+            /* ---------- modes ---------- */
+            .modes {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+                justify-content: center;
+                max-width: 780px;
+                margin: 30px auto 0;
+            }
+            .mode {
+                font-family: var(--font-mono);
+                font-size: 0.9rem;
+                padding: 10px 16px;
+                border-radius: 11px;
+                background: var(--surface);
+                border: 1px solid var(--line);
+                color: var(--lav);
+            }
+
+            /* ---------- screenshots ---------- */
+            .shots {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 18px;
+            }
+            .shot {
+                aspect-ratio: 16/10;
+                border-radius: 16px;
+                border: 1px dashed rgba(180, 168, 255, 0.28);
+                background: linear-gradient(160deg, var(--bg-3), var(--bg-2));
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                color: var(--muted);
+                text-align: center;
+                padding: 18px;
+                transition:
+                    border-color 0.2s,
+                    transform 0.2s;
+            }
+            .shot:hover {
+                border-color: var(--purple);
+                transform: translateY(-3px);
+            }
+            .shot .ph {
+                font-family: var(--font-mono);
+                font-size: 0.78rem;
+                opacity: 0.7;
+            }
+            .shot strong {
+                color: var(--lav);
+                font-weight: 600;
+                font-family: var(--font-body);
+            }
+            /* When you add real images, replace the .shot divs with:
+     <img class="shot" src="/assets/screenshot-1.png" alt="..." style="object-fit:cover"> */
+
+            /* ---------- install ---------- */
+            .steps {
+                counter-reset: s;
+                display: flex;
+                flex-direction: column;
+                gap: 14px;
+                max-width: 680px;
+            }
+            .step {
+                display: flex;
+                gap: 16px;
+                align-items: flex-start;
+                background: var(--surface);
+                border: 1px solid var(--line);
+                border-radius: 14px;
+                padding: 18px 20px;
+            }
+            .step::before {
+                counter-increment: s;
+                content: counter(s);
+                font-family: var(--font-display);
+                font-weight: 700;
+                width: 34px;
+                height: 34px;
+                flex: none;
+                border-radius: 10px;
+                background: var(--grad);
+                color: #fff;
+                display: grid;
+                place-items: center;
+            }
+            .step p {
+                color: var(--muted);
+            }
+            .step b {
+                color: var(--text);
+            }
+            .codeblock {
+                position: relative;
+                background: #0a0717;
+                border: 1px solid var(--line);
+                border-radius: 14px;
+                padding: 18px 20px;
+                font-family: var(--font-mono);
+                font-size: 0.9rem;
+                color: #cfc6ff;
+                overflow-x: auto;
+                margin-top: 8px;
+            }
+            .codeblock .cmt {
+                color: #6b6390;
+            }
+            .copy {
+                position: absolute;
+                top: 10px;
+                right: 10px;
+                font-family: var(--font-body);
+                font-size: 0.78rem;
+                background: var(--surface-2);
+                border: 1px solid var(--line);
+                color: var(--muted);
+                padding: 5px 10px;
+                border-radius: 8px;
+                cursor: pointer;
+                transition:
+                    color 0.2s,
+                    border-color 0.2s;
+            }
+            .copy:hover {
+                color: var(--text);
+                border-color: var(--purple);
+            }
+            .install-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 34px;
+                align-items: start;
+                margin-top: 18px;
+            }
+            .install-grid h3 {
+                font-size: 1.2rem;
+                margin-bottom: 14px;
+            }
+            .note {
+                font-size: 0.9rem;
+                color: var(--muted);
+                margin-top: 12px;
+            }
+
+            /* ---------- claude note ---------- */
+            .claude {
+                background: linear-gradient(
+                    160deg,
+                    rgba(133, 118, 243, 0.1),
+                    transparent
+                );
+                border: 1px solid var(--line);
+                border-radius: var(--radius);
+                padding: 36px;
+                text-align: center;
+                max-width: 760px;
+                margin: 0 auto;
+            }
+            .claude .bot {
+                font-size: 2rem;
+            }
+
+            /* ---------- final cta ---------- */
+            .cta-band {
+                background: var(--grad);
+                border-radius: 28px;
+                padding: 56px 40px;
+                text-align: center;
+                position: relative;
+                overflow: hidden;
+            }
+            .cta-band h2 {
+                color: #fff;
+            }
+            .cta-band p {
+                color: rgba(255, 255, 255, 0.85);
+                max-width: 46ch;
+                margin: 10px auto 26px;
+            }
+            .cta-band .btn--primary {
+                background: #fff;
+                color: var(--purple-deep);
+                box-shadow: 0 14px 40px -10px rgba(0, 0, 0, 0.5);
+            }
+            .cta-band .btn--ghost {
+                background: rgba(255, 255, 255, 0.14);
+                border-color: rgba(255, 255, 255, 0.35);
+                color: #fff;
+            }
+            .cta-band::after {
+                content: "";
+                position: absolute;
+                width: 300px;
+                height: 300px;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.12);
+                top: -120px;
+                right: -60px;
+                filter: blur(10px);
+            }
+
+            /* ---------- footer ---------- */
+            footer {
+                border-top: 1px solid var(--line);
+                padding: 54px 0 40px;
+                margin-top: 30px;
+            }
+            .foot-grid {
+                display: grid;
+                grid-template-columns: 1.4fr 1fr 1fr 1fr;
+                gap: 34px;
+            }
+            .foot-brand .brand {
+                margin-bottom: 12px;
+            }
+            .foot-brand p {
+                color: var(--muted);
+                font-size: 0.92rem;
+                max-width: 34ch;
+            }
+            .foot-col h4 {
+                font-family: var(--font-mono);
+                font-size: 0.74rem;
+                letter-spacing: 0.14em;
+                text-transform: uppercase;
+                color: var(--muted);
+                margin-bottom: 14px;
+                font-weight: 500;
+            }
+            .foot-col a {
+                display: block;
+                color: var(--muted);
+                font-size: 0.95rem;
+                padding: 5px 0;
+                transition: color 0.2s;
+            }
+            .foot-col a:hover {
+                color: var(--text);
+            }
+            .foot-bottom {
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 14px;
+                margin-top: 42px;
+                padding-top: 24px;
+                border-top: 1px solid var(--line);
+                color: var(--muted);
+                font-size: 0.88rem;
+            }
+            .foot-bottom a {
+                color: var(--purple);
+            }
+            .kofi {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                background: var(--surface);
+                border: 1px solid var(--line);
+                padding: 8px 14px;
+                border-radius: 11px;
+                color: var(--lav);
+                font-weight: 600;
+                font-size: 0.92rem;
+                transition: 0.2s;
+            }
+            .kofi:hover {
+                border-color: var(--orange);
+                color: #fff;
+            }
+
+            /* ---------- responsive ---------- */
+            @media (max-width: 900px) {
+                .hero-grid,
+                .split,
+                .install-grid {
+                    grid-template-columns: 1fr;
+                    gap: 40px;
+                }
+                .deck-stage {
+                    order: -1;
+                    height: 360px;
+                }
+                .cols-3 {
+                    grid-template-columns: 1fr 1fr;
+                }
+                .shots {
+                    grid-template-columns: 1fr 1fr;
+                }
+                .foot-grid {
+                    grid-template-columns: 1fr 1fr;
+                }
+                .nav-links {
+                    display: none;
+                }
+                .section {
+                    padding: 72px 0;
+                }
+            }
+            @media (max-width: 560px) {
+                .cols-3,
+                .shots,
+                .foot-grid {
+                    grid-template-columns: 1fr;
+                }
+                .hero .lead {
+                    font-size: 1.08rem;
+                }
+                .cta-band {
+                    padding: 42px 22px;
+                }
+                .foot-bottom {
+                    flex-direction: column;
+                }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                * {
+                    animation: none !important;
+                    scroll-behavior: auto !important;
+                    transition: none !important;
+                }
+                .card-active {
+                    transform: none;
+                }
+                .stamp.keep {
+                    opacity: 1;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <!-- ============================ NAV ============================ -->
+        <header class="nav">
+            <div class="wrap nav-in">
+                <a class="brand" href="/" aria-label="Sweep home">
+                    <img
+                        src="/assets/sweep-logo-256.png"
+                        alt="Sweep logo"
+                        width="34"
+                        height="34"
+                    />
+                    Sweep
+                </a>
+                <nav class="nav-links" aria-label="Primary">
+                    <a href="#features">Features</a>
+                    <a href="#demo">Demo</a>
+                    <a href="#how">How it works</a>
+                    <a href="#download">Download</a>
+                </nav>
+                <div class="nav-cta">
+                    <a
+                        class="btn btn--ghost"
+                        href="https://github.com/the-emunator/sweep"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.7 18 5 18 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.3v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"
+                            />
+                        </svg>
+                        Star
+                    </a>
+                    <a class="btn btn--primary" href="#download">Download</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- ============================ HERO ============================ -->
+        <section class="hero">
+            <div class="wrap hero-grid">
+                <div>
+                    <span class="eyebrow">Free · Open source · Windows</span>
+                    <h1>
+                        Tidy up your files
+                        <span class="accent">like a card game.</span>
+                    </h1>
+                    <p class="lead">
+                        Sweep shows every file as a card with a real preview.
+                        Swipe right to keep, left to delete, or drag it onto a
+                        folder to sort. The catch that makes it safe:
+                        <b
+                            >nothing moves or gets deleted until you confirm
+                            everything at the end.</b
+                        >
+                    </p>
+                    <div class="hero-cta">
+                        <a class="btn btn--primary" href="#download">
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="currentColor"
+                                aria-hidden="true"
+                            >
+                                <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" />
+                            </svg>
+                            Download for Windows
+                        </a>
+                        <a class="btn btn--ghost" href="#demo"
+                            >Watch the demo</a
+                        >
+                    </div>
+                    <div class="trust">
+                        <span><span class="dot g"></span> Keep</span>
+                        <span><span class="dot o"></span> Decide later</span>
+                        <span
+                            ><span class="dot r"></span> Delete (Recycle
+                            Bin)</span
+                        >
+                    </div>
+                </div>
+
+                <!-- signature: animated swipe deck -->
+                <div class="deck-stage" aria-hidden="true">
+                    <span class="float g"></span><span class="float o"></span
+                    ><span class="float r"></span>
+                    <div class="deck">
+                        <div class="card bg2"></div>
+                        <div class="card bg1"></div>
+                        <div class="card card-active">
+                            <span class="stamp keep">KEEP</span>
+                            <span class="stamp del">DELETE</span>
+                            <div class="thumb">
+                                <span class="chip">PNG · 4.2 MB</span>
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="var(--lav)"
+                                    stroke-width="1.6"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                >
+                                    <rect
+                                        x="3"
+                                        y="4"
+                                        width="18"
+                                        height="16"
+                                        rx="2"
+                                    />
+                                    <circle cx="8.5" cy="9.5" r="1.6" />
+                                    <path d="m21 16-5-5L5 20" />
+                                </svg>
+                            </div>
+                            <div class="filemeta">
+                                <div class="fname">IMG_4821.png</div>
+                                <div class="fsub">Downloads · 8 months ago</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================ DEMO / VIDEO ============================ -->
+        <section class="section" id="demo">
+            <div class="wrap center">
+                <span class="eyebrow">See it move</span>
+                <h2>One file, one decision</h2>
+                <p class="lead">
+                    Watch a folder go from graveyard to clean in a couple of
+                    minutes.
+                </p>
+
+                <div class="video-shell">
+                    <div class="bar"><i></i><i></i><i></i></div>
+                    <!--
+        ▶ AUTOPLAY DEMO
+        Drop a screen recording named  sweep-demo.mp4  (and optionally .webm) into /assets.
+        autoplay only works because the video is muted + playsinline. Until you add the file,
+        the poster image shows. MP4 (H.264) is recommended over GIF: far smaller and much sharper.
+      -->
+                    <video
+                        autoplay
+                        muted
+                        loop
+                        playsinline
+                        preload="metadata"
+                        poster="/assets/video-poster.jpg"
+                        aria-label="Sweep demo: sweeping files into keep, delete and sort"
+                    >
+                        <source
+                            src="/assets/sweep-demo.webm"
+                            type="video/webm"
+                        />
+                        <source src="/assets/sweep-demo.mp4" type="video/mp4" />
+                    </video>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================ FEATURES ============================ -->
+        <section class="section" id="features">
+            <div class="wrap">
+                <div class="center">
+                    <span class="eyebrow">What's inside</span>
+                    <h2>Made for fast, fearless cleanup</h2>
+                </div>
+                <div class="grid cols-3" style="margin-top: 42px">
+                    <div class="feat">
+                        <div class="ico">🃏</div>
+                        <h3>Card-style sweeping</h3>
+                        <p>
+                            One file, one decision. Swipe with your mouse or fly
+                            through with the keyboard.
+                        </p>
+                    </div>
+                    <div class="feat">
+                        <div class="ico">👀</div>
+                        <h3>Real previews</h3>
+                        <p>
+                            Images, PDFs, Word, Excel, text, CSV, ZIP contents,
+                            3D STL models, video thumbnails, and real program
+                            icons.
+                        </p>
+                    </div>
+                    <div class="feat">
+                        <div class="ico">🗂️</div>
+                        <h3>Sort into folders</h3>
+                        <p>
+                            Drag a card onto a folder. Pin folders or make new
+                            ones — nothing is created on disk until you apply.
+                        </p>
+                    </div>
+                    <div class="feat">
+                        <div class="ico">↩️</div>
+                        <h3>Safe by design</h3>
+                        <p>
+                            A review screen before anything happens. Deletions
+                            go to the Recycle Bin, and moves can be undone.
+                        </p>
+                    </div>
+                    <div class="feat">
+                        <div class="ico">🕓</div>
+                        <h3>History</h3>
+                        <p>
+                            Every applied move and deletion is logged, with one
+                            click to find a file at its new home.
+                        </p>
+                    </div>
+                    <div class="feat">
+                        <div class="ico">⌨️</div>
+                        <h3>Yours to tune</h3>
+                        <p>
+                            Remappable shortcuts, English &amp; German, and it
+                            follows your system's light or dark theme.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================ SAFE / PRIVACY ============================ -->
+        <section class="section" id="how">
+            <div class="wrap split">
+                <div>
+                    <span class="eyebrow">Why it's safe</span>
+                    <h2>Your files stay yours</h2>
+                    <p class="lead" style="margin-bottom: 24px">
+                        Sweep is fully offline. It never uploads anything and
+                        has no telemetry. It only touches a file when you press
+                        <b>“Yes, apply.”</b>
+                    </p>
+                    <ul class="safe-list">
+                        <li>
+                            <span class="tick">✓</span
+                            ><span
+                                ><b>Nothing happens until you confirm.</b> Undo,
+                                restore and rethink as much as you want
+                                first.</span
+                            >
+                        </li>
+                        <li>
+                            <span class="tick">✓</span
+                            ><span
+                                ><b>Deletes go to the Recycle Bin.</b>
+                                Recoverable, not gone.</span
+                            >
+                        </li>
+                        <li>
+                            <span class="tick">✓</span
+                            ><span
+                                ><b>Sandboxed by design.</b> The UI never
+                                touches your disk directly — every action goes
+                                through one explicit, auditable bridge.</span
+                            >
+                        </li>
+                    </ul>
+                </div>
+                <div class="safe-card">
+                    <h3
+                        style="
+                            font-family: var(--font-display);
+                            font-size: 1.25rem;
+                            margin-bottom: 18px;
+                        "
+                    >
+                        How it works
+                    </h3>
+                    <table
+                        style="
+                            width: 100%;
+                            border-collapse: collapse;
+                            font-size: 0.96rem;
+                        "
+                    >
+                        <tbody>
+                            <tr>
+                                <td
+                                    style="
+                                        padding: 11px 0;
+                                        border-bottom: 1px solid var(--line);
+                                    "
+                                >
+                                    <b>Swipe left</b>
+                                </td>
+                                <td
+                                    style="
+                                        text-align: right;
+                                        color: var(--muted);
+                                        border-bottom: 1px solid var(--line);
+                                    "
+                                >
+                                    Delete → Recycle Bin
+                                </td>
+                            </tr>
+                            <tr>
+                                <td
+                                    style="
+                                        padding: 11px 0;
+                                        border-bottom: 1px solid var(--line);
+                                    "
+                                >
+                                    <b>Swipe right</b>
+                                </td>
+                                <td
+                                    style="
+                                        text-align: right;
+                                        color: var(--muted);
+                                        border-bottom: 1px solid var(--line);
+                                    "
+                                >
+                                    Keep
+                                </td>
+                            </tr>
+                            <tr>
+                                <td
+                                    style="
+                                        padding: 11px 0;
+                                        border-bottom: 1px solid var(--line);
+                                    "
+                                >
+                                    <b>Drag onto folder</b>
+                                </td>
+                                <td
+                                    style="
+                                        text-align: right;
+                                        color: var(--muted);
+                                        border-bottom: 1px solid var(--line);
+                                    "
+                                >
+                                    Sort there
+                                </td>
+                            </tr>
+                            <tr>
+                                <td
+                                    style="
+                                        padding: 11px 0;
+                                        border-bottom: 1px solid var(--line);
+                                    "
+                                >
+                                    <b>Space</b>
+                                </td>
+                                <td
+                                    style="
+                                        text-align: right;
+                                        color: var(--muted);
+                                        border-bottom: 1px solid var(--line);
+                                    "
+                                >
+                                    Decide later
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 11px 0"><b>Z</b></td>
+                                <td
+                                    style="
+                                        text-align: right;
+                                        color: var(--muted);
+                                    "
+                                >
+                                    Undo last decision
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================ MODES ============================ -->
+        <section class="section" style="padding-top: 0">
+            <div class="wrap center">
+                <span class="eyebrow">Pick your angle</span>
+                <h2>Modes for every mess</h2>
+                <p class="lead">
+                    Go through everything, or zero in on what matters most right
+                    now.
+                </p>
+                <div class="modes">
+                    <span class="mode">📂 Everything</span>
+                    <span class="mode">📦 Largest first</span>
+                    <span class="mode">👯 Duplicates only</span>
+                    <span class="mode">🕰️ Oldest</span>
+                    <span class="mode">✨ Newest</span>
+                    <span class="mode">🔥 Daily 10 — with a streak</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================ SCREENSHOTS ============================ -->
+        <section class="section" style="padding-top: 0">
+            <div class="wrap">
+                <div class="center">
+                    <span class="eyebrow">A look around</span>
+                    <h2>Screenshots</h2>
+                    <p class="lead">
+                        Placeholders for now — drop your real captures into
+                        <code
+                            style="
+                                font-family: var(--font-mono);
+                                color: var(--lav);
+                            "
+                            >/assets</code
+                        >.
+                    </p>
+                </div>
+                <div class="shots" style="margin-top: 38px">
+                    <img
+                        class="shot"
+                        src="/assets/screenshot-1.png"
+                        alt="The Sweep sweeping view"
+                        style="object-fit: cover"
+                    />
+                    <img
+                        class="shot"
+                        src="/assets/screenshot-2.png"
+                        alt="The Sweep sweeping view"
+                        style="object-fit: cover"
+                    />
+                    <img
+                        class="shot"
+                        src="/assets/screenshot-3.png"
+                        alt="The Sweep sweeping view"
+                        style="object-fit: cover"
+                    />
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================ INSTALL / DOWNLOAD ============================ -->
+        <section class="section" id="download">
+            <div class="wrap">
+                <div class="center">
+                    <span class="eyebrow">Get Sweep</span>
+                    <h2>Download &amp; install</h2>
+                    <p class="lead">
+                        Free, no account, no ads. Windows 10 and 11.
+                    </p>
+                </div>
+
+                <div class="install-grid">
+                    <div>
+                        <h3>The easy way</h3>
+                        <div class="steps">
+                            <div class="step">
+                                <p>
+                                    Open the
+                                    <b
+                                        ><a
+                                            href="https://github.com/the-emunator/sweep/releases"
+                                            target="_blank"
+                                            rel="noopener"
+                                            style="color: var(--purple)"
+                                            >Releases</a
+                                        ></b
+                                    >
+                                    page.
+                                </p>
+                            </div>
+                            <div class="step">
+                                <p>
+                                    Grab
+                                    <b>Sweep-Setup-x.x.x.exe</b> (installer) or
+                                    <b>Sweep-x.x.x-portable.exe</b> if you'd
+                                    rather not install.
+                                </p>
+                            </div>
+                            <div class="step">
+                                <p>
+                                    Run it. If SmartScreen warns about an
+                                    “unknown publisher” (the app isn't
+                                    code-signed), click
+                                    <b>More info → Run anyway</b>.
+                                </p>
+                            </div>
+                        </div>
+                        <a
+                            class="btn btn--primary"
+                            style="margin-top: 18px"
+                            href="https://github.com/the-emunator/sweep/releases"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="currentColor"
+                                aria-hidden="true"
+                            >
+                                <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" />
+                            </svg>
+                            Go to Releases
+                        </a>
+                    </div>
+
+                    <div>
+                        <h3>From source</h3>
+                        <p
+                            class="note"
+                            style="margin-top: 0; margin-bottom: 8px"
+                        >
+                            For developers. Requires Node.js 18+.
+                        </p>
+                        <div class="codeblock">
+                            <button
+                                class="copy"
+                                type="button"
+                                data-copy="git clone https://github.com/the-emunator/sweep.git
+cd sweep
+npm install
+npm start"
+                            >
+                                Copy</button
+                            ><span class="cmt"># clone &amp; run</span> git
+                            clone https://github.com/the-emunator/sweep.git cd
+                            sweep npm install npm start
+                        </div>
+                        <div class="codeblock">
+                            <button
+                                class="copy"
+                                type="button"
+                                data-copy="npm run dist:win"
+                            >
+                                Copy</button
+                            ><span class="cmt"
+                                ># build the Windows installer</span
+                            >
+                            npm run dist:win
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================ VIBE-CODED WITH CLAUDE ============================ -->
+        <section class="section" style="padding-top: 0">
+            <div class="wrap">
+                <div class="claude">
+                    <div class="bot">🤖</div>
+                    <h2 style="font-size: 1.7rem; margin: 8px 0 12px">
+                        Vibe-coded with Claude
+                    </h2>
+                    <p class="lead" style="margin-inline: auto">
+                        Full transparency: I'm not a hardcore developer — I'm a
+                        “vibe coder.” Sweep was built collaboratively with
+                        <b>Claude (Anthropic)</b> through a long back-and-forth
+                        of describing, testing and iterating. The code, the
+                        previews, the logo and the README all came out of that
+                        process. I think that's a cool story rather than
+                        something to hide.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================ FINAL CTA ============================ -->
+        <section class="section" style="padding-top: 0">
+            <div class="wrap">
+                <div class="cta-band">
+                    <h2>Dig out of the mess</h2>
+                    <p>
+                        Sweep started as a tool to declutter one very messy
+                        Downloads folder. It's free and open-source in case it
+                        helps with yours.
+                    </p>
+                    <div
+                        style="
+                            display: flex;
+                            gap: 14px;
+                            justify-content: center;
+                            flex-wrap: wrap;
+                        "
+                    >
+                        <a
+                            class="btn btn--primary"
+                            href="https://github.com/the-emunator/sweep/releases"
+                            target="_blank"
+                            rel="noopener"
+                            >Download for Windows</a
+                        >
+                        <a
+                            class="btn btn--ghost"
+                            href="https://github.com/the-emunator/sweep"
+                            target="_blank"
+                            rel="noopener"
+                            >View on GitHub</a
+                        >
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================ FOOTER ============================ -->
+        <footer>
+            <div class="wrap">
+                <div class="foot-grid">
+                    <div class="foot-brand">
+                        <a class="brand" href="/"
+                            ><img
+                                src="/assets/sweep-logo-256.png"
+                                alt="Sweep logo"
+                                width="34"
+                                height="34"
+                            />
+                            Sweep</a
+                        >
+                        <p>
+                            Tidy up your files like a card game. Made with ☕
+                            and a lot of swiping by Emunator, vibe-coded with
+                            Claude.
+                        </p>
+                        <a
+                            class="kofi"
+                            style="margin-top: 16px"
+                            href="https://ko-fi.com/the_emunator"
+                            target="_blank"
+                            rel="noopener"
+                            >☕ Buy me a coffee</a
+                        >
+                    </div>
+                    <div class="foot-col">
+                        <h4>Product</h4>
+                        <a href="#features">Features</a>
+                        <a href="#demo">Demo</a>
+                        <a href="#how">How it works</a>
+                        <a href="#download">Download</a>
+                    </div>
+                    <div class="foot-col">
+                        <h4>Project</h4>
+                        <a
+                            href="https://github.com/the-emunator/sweep"
+                            target="_blank"
+                            rel="noopener"
+                            >GitHub repo</a
+                        >
+                        <a
+                            href="https://github.com/the-emunator/sweep/releases"
+                            target="_blank"
+                            rel="noopener"
+                            >Releases</a
+                        >
+                        <a
+                            href="https://github.com/the-emunator/sweep/blob/main/LICENSE"
+                            target="_blank"
+                            rel="noopener"
+                            >MIT License</a
+                        >
+                        <a
+                            href="https://github.com/the-emunator/sweep/blob/main/THIRD_PARTY_LICENSES.md"
+                            target="_blank"
+                            rel="noopener"
+                            >Third-party licenses</a
+                        >
+                        <a
+                            href="https://github.com/the-emunator/sweep/blob/main/CONTRIBUTING.md"
+                            target="_blank"
+                            rel="noopener"
+                            >Contributing</a
+                        >
+                    </div>
+                    <div class="foot-col">
+                        <h4>More</h4>
+                        <a
+                            href="https://emunator.com"
+                            target="_blank"
+                            rel="noopener"
+                            >emunator.com</a
+                        >
+                        <a
+                            href="https://ko-fi.com/the_emunator"
+                            target="_blank"
+                            rel="noopener"
+                            >Support on Ko-fi</a
+                        >
+                        <a
+                            href="https://github.com/the-emunator/sweep/issues"
+                            target="_blank"
+                            rel="noopener"
+                            >Report an issue</a
+                        >
+                    </div>
+                </div>
+                <div class="foot-bottom">
+                    <span
+                        >© <span id="year">2026</span>
+                        <a
+                            href="https://emunator.com"
+                            target="_blank"
+                            rel="noopener"
+                            >Emunator</a
+                        >. Released under the MIT License.</span
+                    >
+                    <span
+                        >Sweep is free, ad-free and offline. ⭐ the repo if it
+                        helped.</span
+                    >
+                </div>
+            </div>
+        </footer>
+
+        <script>
+            // current year
+            document.getElementById("year").textContent =
+                new Date().getFullYear();
+
+            // copy-to-clipboard for code blocks
+            document.querySelectorAll(".copy").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    navigator.clipboard
+                        .writeText(btn.dataset.copy)
+                        .then(function () {
+                            var t = btn.textContent;
+                            btn.textContent = "Copied!";
+                            setTimeout(function () {
+                                btn.textContent = t;
+                            }, 1400);
+                        });
+                });
+            });
+        </script>
+    </body>
+</html>
